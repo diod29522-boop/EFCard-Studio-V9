@@ -91,7 +91,7 @@ try{Object.assign(COUNTRIES,JSON.parse(localStorage.getItem("efc_nat")||"{}"));O
 const STATS=[[14,"Offensive Awareness","a"],[15,"Ball Control","a"],[16,"Dribbling","a"],[17,"Tight Possession","a"],[18,"Low Pass","a"],[19,"Lofted Pass","a"],[20,"Finishing","a"],[21,"Heading","a"],[22,"Set Piece Taking","a"],[23,"Curl","a"],[24,"Speed","a"],[25,"Acceleration","a"],[26,"Kicking Power","a"],[27,"Jumping","d"],[28,"Physical Contact","d"],[29,"Balance","d"],[30,"Stamina","d"],[31,"Defensive Awareness","d"],[32,"Ball Winning","d"],[34,"GK Awareness","g"],[35,"GK Catching","g"],[36,"GK Clearing","g"],[37,"GK Reflexes","g"],[38,"GK Coverage","g"],[39,"Stat 39","g"],[40,"Stat 40","g"]];
 const SUM=[["SPD",24],["FIN",20],["PAS",18],["DRI",16],["DEF",31],["PHY",28]],SUMGK=[["AWR",34],["CAT",35],["CLR",36],["REF",37],["COV",38],["",0]];
 /* ---------- Estado ---------- */
-const blank=()=>({name:"PLAYER",pid:"",stars:5,l0:1,l1:40,pos:12,ovr:99,nat:146,club:109,foot:0,wacc:1,wuse:1,skills:[],boosters:[0,0],apt:[1,2,2,2,2,0,0,0,1,0,0,0,0],ab:{},layers:[],assets:{},bgs:[],ctype:"BT",texKey:"",sel:0,meta:{}});
+const blank=()=>({name:"PLAYER",pid:"",stars:5,l0:1,l1:40,pos:12,ovr:99,nat:146,club:109,foot:0,wacc:1,wuse:1,skills:[],boosters:[0,0],apt:[1,2,2,2,2,0,0,0,1,0,0,0,0],ab:{},layers:[],assets:{},bgs:[],ctype:"BT",texKey:"",texSer:"",sel:0,meta:{}});
 let S=blank();STATS.forEach(s=>S.ab[s[0]]=70);
 let hist=[],fut=[],imgs={};
 const snap=()=>JSON.stringify(S);
@@ -106,7 +106,7 @@ const cv=$("cv"),cx=cv.getContext("2d");
 function hex(c,r,y,fill,stroke){cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;cx[i?"lineTo":"moveTo"](c+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath();cx.fillStyle=fill;cx.fill();cx.strokeStyle=stroke;cx.lineWidth=3;cx.stroke()}
 function draw(){
  const th=CT[S.ctype]||CT.BT,W=512,H=720;cx.clearRect(0,0,W,H);
- const tex=S.texKey&&S.ctype=="CUSTOM"&&imgs[S.texKey];
+ const tex=S.texKey&&(S.ctype=="CUSTOM"||S.ctype==S.texSer)&&imgs[S.texKey];
  if(tex&&tex.complete&&tex.naturalWidth)cx.drawImage(tex,0,0,W,H);else{
   const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(.5,th[1]);g.addColorStop(1,th[2]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
   const r=cx.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,380);r.addColorStop(0,th[4]+"66");r.addColorStop(1,"#0000");cx.fillStyle=r;cx.fillRect(0,0,W,H);
@@ -117,7 +117,7 @@ function draw(){
  cx.shadowColor="#000";cx.shadowBlur=10;cx.textAlign="left";
  cx.fillStyle="#fff";cx.font="900 72px Impact,system-ui,sans-serif";cx.fillText(S.ovr,36,100);
  cx.shadowBlur=0;const pc=POSCOL(POS[S.pos]);cx.fillStyle=pc;cx.beginPath();cx.roundRect(38,114,78,34,6);cx.fill();cx.fillStyle="#fff";cx.font="800 22px system-ui";cx.textAlign="center";cx.fillText(POS[S.pos]||"",77,139);
- let bx=W/2-44;[0,1].forEach(i=>{const id=S.boosters[i];hex(bx+i*88,H-140,24,id?"#0b3a52":"#1b2530",id?"#2fe0ff":"#556");cx.fillStyle="#fff";cx.font="800 15px system-ui";cx.textAlign="center";cx.fillText(id?"+"+(i?1:2):"",bx+i*88,H-135)});
+ let bx=W/2-44;[0,1].forEach(i=>{const id=S.boosters[i];hex(bx+i*88,24,H-140,id?"#0b3a52":"#1b2530",id?"#2fe0ff":"#556");cx.fillStyle="#fff";cx.font="800 15px system-ui";cx.textAlign="center";cx.fillText(id?"+"+(i?1:2):"",bx+i*88,H-135)});
  // clube/bandeira (badge com código)
  cx.fillStyle="#fff";cx.fillRect(38,160,70,44);cx.fillStyle="#111";cx.font="700 12px system-ui";cx.textAlign="center";cx.fillText("N "+S.nat,73,187);
  cx.fillStyle="#ffffffee";cx.beginPath();cx.arc(73,236,26,0,7);cx.fill();cx.fillStyle="#111";cx.font="700 11px system-ui";cx.fillText(String(S.club).slice(0,6),73,240);
@@ -229,7 +229,7 @@ function fromEfcard(d){const m=d.metadata||{},p=m.profile||{},es=m.editorSetting
  n.layers=((d.layout||{}).detail||[]).map(l=>({asset:l.asset,x:l.x,y:l.y,width:l.width,ratio:l.ratio,opacity:l.opacity,visible:l.visible!==false,flipX:!!l.flipX,name:l.name||""}));
  n.small=(d.layout||{}).small||[];n.meta={appearance:(d.layout||{}).appearance,cardSuite:(d.layout||{}).cardSuite,uuid:m.uuid,version:(m.model||{}).version};
  Object.entries(d.assets||{}).forEach(([k,v])=>n.assets[k]=v.png||v);
- n.bgs=d.backgrounds||[];const bg=n.bgs[0];if(bg&&n.assets[bg.asset]){n.texKey=bg.asset;n.ctype="CUSTOM"}else n.ctype=((n.bgs[0]||{}).series||"BT").toUpperCase();if(!CT[n.ctype])n.ctype="BT";
+ n.bgs=d.backgrounds||[];const bg=n.bgs[0];if(bg&&n.assets[bg.asset]){n.texKey=bg.asset;n.texSer=(bg.series||"").toUpperCase();n.ctype=CT[n.texSer]?n.texSer:"CUSTOM"}else n.ctype=((n.bgs[0]||{}).series||"BT").toUpperCase();if(!CT[n.ctype])n.ctype="BT";
  const ser=((n.meta.cardSuite||{}).series||"").toUpperCase();if(!bg&&CT[ser])n.ctype=ser;return n}
 async function fromZip(buf){const z=await JSZip.loadAsync(buf);const names=Object.keys(z.files).filter(n=>!z.files[n].dir);
  const text=async n=>JSON.parse(await z.file(n).async("string"));
