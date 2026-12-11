@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.efcard.studio'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.efcard.studio'
+        minSdk 29
+        targetSdk 35
+        versionCode 11
+        versionName '9.0'
+    }
+}
