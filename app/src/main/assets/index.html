@@ -1,46 +1,62 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EFCard"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>EFCard Studio</title>
 <style>
-:root{--bg:#070d12;--p:#121b24;--p2:#1a2631;--t:#e8f1f7;--m:#8aa0b2;--a:#19c3e6;--b:#2a3a49}
+:root{--bg:#070d12;--p:#121b24;--p2:#1a2631;--t:#e8f1f7;--m:#8aa0b2;--a:#19c3e6;--b:#2a3a49;--ac:#032}
 :root[data-th=light]{--bg:#eef3f7;--p:#fff;--p2:#e3ebf1;--t:#10202c;--m:#5b6f80;--b:#c5d2dd}
+:root[data-th=amoled]{--bg:#000;--p:#0a0a0a;--p2:#161616;--b:#2a2a2a}
+:root[data-th=ocean]{--bg:#06182b;--p:#0c2a45;--p2:#12395c;--b:#1d5280;--a:#4dd0ff}
+:root[data-th=forest]{--bg:#07140c;--p:#0f2418;--p2:#183524;--b:#25503a;--a:#5ee08a}
+:root[data-th=purple]{--bg:#120a1f;--p:#1d1232;--p2:#2a1b48;--b:#43296e;--a:#b58cff}
+:root[data-th=sunset]{--bg:#1a0c0c;--p:#2a1414;--p2:#3d1e1a;--b:#613027;--a:#ff9a4d}
+:root[data-th=gold]{--bg:#120e04;--p:#211a08;--p2:#322810;--b:#574519;--a:#ffcc4d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:14px system-ui,sans-serif}
-#app{display:flex;flex-direction:column;height:100%}
-header{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;background:var(--p);border-bottom:1px solid var(--b)}
-header h1{font-size:15px;margin:0;flex:1 0 100%;display:flex;justify-content:space-between;align-items:center}
-input,select,button{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--b);border-radius:8px;padding:7px 8px;min-width:0}
-button{cursor:pointer}button.pri{background:var(--a);color:#032;border:0;font-weight:700}
-#sq{flex:1 1 100px}header{padding:4px 8px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:14px system-ui,-apple-system,sans-serif}
+#app{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;flex-wrap:wrap;gap:6px;padding:5px 8px;background:var(--p);border-bottom:1px solid var(--b)}
+header h1{font-size:15px;margin:0;flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;gap:6px}
+input,select,button,textarea{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--b);border-radius:8px;padding:7px 8px;min-width:0}
+button{cursor:pointer}button.pri{background:var(--a);color:var(--ac);border:0;font-weight:700}
+#sq{flex:1 1 100px}
 #main{flex:1;display:flex;min-height:0}
-#stage{flex:0 0 auto;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;background:var(--bg)}
-#cv{height:min(40vh,420px);aspect-ratio:512/720;border-radius:12px;touch-action:none;box-shadow:0 4px 18px #0008}
-.row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.row select,.row input,.row button{padding:5px 6px;font-size:12px}
+#stage{flex:0 0 auto;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center}
+#cv{height:min(36vh,420px);border-radius:12px;touch-action:none;box-shadow:0 4px 18px #0008;aspect-ratio:512/720}
+.row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:center}.row select,.row input,.row button{padding:5px 6px;font-size:12px}
+.seg button{border-radius:0}.seg button.on{background:var(--a);color:var(--ac);font-weight:700}
 #side{flex:1;min-width:0;display:flex;flex-direction:column}
-#tabs{display:flex;overflow-x:auto;background:var(--p);border-bottom:1px solid var(--b)}
-#tabs button{border:0;border-radius:0;background:none;color:var(--m);padding:10px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+#tabs{display:flex;overflow-x:auto;background:var(--p);border-bottom:1px solid var(--b);flex:0 0 auto}
+#tabs button{flex:0 0 auto;border:0;border-radius:0;background:none;color:var(--m);padding:10px 12px;white-space:nowrap;border-bottom:3px solid transparent}
 #tabs button.on{color:var(--a);border-color:var(--a)}
 #pane{flex:1;overflow:auto;padding:10px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-label{display:block;font-size:11px;color:var(--m);margin:6px 0 2px}.g>div>*:not(label){width:100%}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g>div>*:not(label){width:100%}
+label{display:block;font-size:11px;color:var(--m);margin:6px 0 2px}
 h3{margin:12px 0 6px;font-size:12px;color:var(--a);text-transform:uppercase}
-.st{display:flex;align-items:center;gap:6px;margin:3px 0}.st span.n{flex:0 0 74px;font-size:12px}.st .bar{flex:1;height:8px;background:var(--p2);border-radius:4px;overflow:hidden}.st .bar i{display:block;height:100%}
-.st input{width:50px;padding:4px;text-align:center}.st button{padding:3px 8px}
-.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button.on{background:var(--a);color:#032}
+.st{display:flex;align-items:center;gap:6px;margin:3px 0}.st span.n{flex:0 0 96px;font-size:12px}.st .bar{flex:1;height:8px;background:var(--p2);border-radius:4px;overflow:hidden}.st .bar i{display:block;height:100%}
+.st input{width:50px;padding:4px;text-align:center}.st button{padding:3px 8px}.bx{color:#2fe0ff;font-size:11px;min-width:22px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button.on{background:var(--a);color:var(--ac)}
+.stp{display:flex;align-items:center;gap:4px;margin:5px 0;flex-wrap:wrap}.stp b{flex:0 0 70px;font-size:12px}.stp button{padding:6px 9px;min-width:38px;font-weight:700}.stp span{min-width:48px;text-align:center}
+.res{max-height:180px;overflow:auto;border:1px solid var(--b);border-radius:8px;margin-top:4px}
+.res div{display:flex;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--b);cursor:pointer}.res div:hover{background:var(--p2)}
+.res i{font-style:normal;font-size:20px;min-width:26px;text-align:center}.res small{color:var(--a);min-width:44px}
+.sel{display:flex;gap:8px;align-items:center;padding:6px 8px;background:var(--p2);border-radius:8px}.sel i{font-style:normal;font-size:24px}
+.cond{display:flex;gap:5px}.cond button{flex:1;font-weight:800;color:#fff;border:2px solid transparent}.cond button.on{border-color:#fff}
 .hit{outline:2px solid var(--a)}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:20px;display:none;z-index:9;max-width:90%}
-@media(max-width:700px){#main{flex-direction:column}#stage{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:4px}#cv{height:34vh}}
-@media(min-width:701px){#cv{height:min(78vh,720px)}#stage{width:auto}}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:20px;display:none;z-index:9;max-width:90%}
+@media(max-width:700px){#main{flex-direction:column}#stage{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:4px}#cv{height:32vh}}
+@media(min-width:701px){#cv{height:min(70vh,720px)}}
 </style></head><body>
 <div id="app">
 <header>
-<h1><span>EFCard Studio</span><span><select id="lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select> <select id="uith"><option value="dark" data-i="dark"></option><option value="light" data-i="light"></option></select></span></h1>
-<input id="sq" type="search" data-p="search"><button id="sgo" class="pri" data-i="search"></button><button id="scl" data-i="clear"></button>
+<h1><span>EFCard Studio</span><span><select id="lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select> <select id="uith"></select></span></h1>
+<input id="sq" type="search" data-p="search_p"><button id="sgo" class="pri" data-i="search"></button><button id="scl" data-i="clear"></button>
 <button id="bopen" data-i="open"></button><input id="fin" type="file" accept=".zip,.efcard,.json" hidden><button id="bexp" class="pri" data-i="export"></button>
 </header>
 <div id="main">
 <div id="stage">
+<div class="row seg"><button id="m_small">Small 512²</button><button id="m_detail">Detail 512×720</button><button id="hud"></button></div>
 <canvas id="cv" width="512" height="720"></canvas>
 <div class="row"><select id="ctype"></select><input id="ovr" type="number" min="1" max="130" style="width:62px"><select id="pos"></select></div>
 <div class="row"><button id="undo">↶</button><button id="redo">↷</button><button id="fl" data-i="flip"></button></div>
@@ -52,48 +68,61 @@ h3{margin:12px 0 6px;font-size:12px;color:var(--a);text-transform:uppercase}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-/* ---------- I18N (satu kamus untuk semua teks) ---------- */
-const I18N={id:{dark:"Gelap",light:"Terang",search:"Cari",clear:"Bersihkan",open:"Buka File",export:"Ekspor",flip:"Balik",
+const I18N={id:{search:"Cari",clear:"Bersihkan",open:"Buka File",export:"Ekspor",flip:"Balik",hud_on:"HUD: ON",hud_off:"HUD: OFF",
+th_dark:"Gelap",th_light:"Terang",th_amoled:"AMOLED",th_ocean:"Laut",th_forest:"Hutan",th_purple:"Ungu",th_sunset:"Senja",th_gold:"Emas",
 tab_card:"Kartu & Foto",tab_id:"Identitas & Klub",tab_boost:"Booster & Skill",tab_stats:"Statistik",tab_file:"Ekspor & File",
-ctype:"Jenis kartu",tex:"Tekstur dari file",photo:"Unggah foto pemain",layers:"Layer",layer:"Layer",x:"Geser X",y:"Geser Y",zoom:"Zoom",opac:"Opasitas",show:"Tampil",del:"Hapus",
+ctype:"Jenis kartu",photo:"Unggah foto pemain",layers:"Layer",layer:"Layer",x:"Geser X",y:"Geser Y",zoom:"Zoom",opac:"Opasitas",show:"Tampil",del:"Hapus",
 name:"Nama pemain",pid:"Player ID",stars:"Bintang",lvl0:"Level awal",lvl1:"Level maksimal",club:"Klub",nat:"Negara",foot:"Kaki dominan",right:"Kanan",left:"Kiri",
-wacc:"Akurasi kaki lemah",wuse:"Frekuensi kaki lemah",apt:"Kecocokan posisi (13 nilai, pisah koma)",custom:"ID kustom",addc:"Tambah ke daftar",idnote:"Daftar bawaan hanya berisi ID yang terverifikasi dari file contoh. Tambahkan nama+ID lain lewat 'Tambah ke daftar'.",
-b1:"Booster slot 1",b2:"Booster slot 2",none:"Tidak ada",skills:"Skill pemain (ID, pisah koma)",
-grp_a:"Menyerang",grp_d:"Bertahan & Fisik",grp_g:"Kiper",st_note:"Label statistik mengikuti urutan standar eFootball; sesuaikan bila berbeda.",
+wacc:"Akurasi kaki lemah",wuse:"Frekuensi kaki lemah",apt:"Kecocokan posisi (13 nilai, pisah koma)",custom:"Tambah manual",addc:"Tambah",
+idnote:"Daftar bawaan hanya berisi ID yang terverifikasi dari file contoh. Tambahkan pasangan nama+ID lain lewat kolom 'Tambah manual' (tersimpan di perangkat).",
+height:"Tinggi (cm)",weight:"Berat (kg)",age:"Umur",cond:"Kondisi",psA:"Gaya main menyerang",psD:"Gaya main bertahan",extranote:"Tinggi, berat, umur, kondisi, dan gaya main disimpan sebagai field tambahan; belum tentu dibaca eFootball.",
+b1:"Booster slot 1",b2:"Booster slot 2",none:"Tidak ada",boostlv:"Level booster",cat:"Kategori",fx:"ID statistik yang bertambah (pisah koma)",
+c_regular:"Reguler",c_edge:"Edge",c_special:"Spesial",c_squad:"Squad Link",c_live:"Live Link",
+skills:"Skill pemain",com:"Skill AI (COM)",skname:"Nama skill",sktype:"Jenis",sk_skill:"Skill",sk_com:"COM",
+grp_a:"Menyerang",grp_d:"Bertahan & Fisik",grp_g:"Kiper",st_note:"Hanya statistik sesuai posisi yang ditampilkan. Label mengikuti urutan standar eFootball (belum terverifikasi). OVR dihitung sebagai estimasi.",showall:"Tampilkan semua statistik",autoovr:"OVR otomatis dari statistik",
 exp_zip:"Ekspor ZIP",exp_ef:"Ekspor .efcard",exp_js:"Ekspor .json",exp_png:"Simpan gambar kartu (PNG)",reset:"Reset",confirm_reset:"Reset semua data kartu?",
-saved:"Tersimpan di Download/EFCard Studio",loaded:"File dimuat: ",fail:"Gagal: ",nofile:"Tidak ada proyek valid di dalam file",nomatch:"Tidak ada hasil",found:"Dibuka: ",
-search_p:"Cari kolom, klub, negara, booster…",t_big:"Big Time",t_epic:"Epic",t_show:"Show Time",t_legend:"Legend",t_feat:"Featured",t_trend:"Trending",t_hl:"Highlight",t_std:"Standard",t_custom:"Kustom (tekstur file)"},
-en:{dark:"Dark",light:"Light",search:"Search",clear:"Clear",open:"Open File",export:"Export",flip:"Flip",
+saved:"File disimpan/dibagikan",loaded:"File dimuat: ",fail:"Gagal: ",nofile:"Tidak ada proyek valid di dalam file",nomatch:"Tidak ada hasil",found:"Dibuka: ",
+search_p:"Cari kolom, klub, negara, booster…",typ:"Ketik untuk mencari nama atau ID…",nores:"Tidak ada hasil",
+t_big:"Big Time",t_epic:"Epic",t_show:"Show Time",t_legend:"Legend",t_feat:"Featured",t_trend:"Trending",t_hl:"Highlight",t_std:"Standard",t_custom:"Kustom (tekstur file)"},
+en:{search:"Search",clear:"Clear",open:"Open File",export:"Export",flip:"Flip",hud_on:"HUD: ON",hud_off:"HUD: OFF",
+th_dark:"Dark",th_light:"Light",th_amoled:"AMOLED",th_ocean:"Ocean",th_forest:"Forest",th_purple:"Purple",th_sunset:"Sunset",th_gold:"Gold",
 tab_card:"Card & Photo",tab_id:"Identity & Club",tab_boost:"Boosters & Skills",tab_stats:"Stats",tab_file:"Export & Files",
-ctype:"Card type",tex:"Texture from file",photo:"Upload player photo",layers:"Layers",layer:"Layer",x:"Move X",y:"Move Y",zoom:"Zoom",opac:"Opacity",show:"Visible",del:"Delete",
+ctype:"Card type",photo:"Upload player photo",layers:"Layers",layer:"Layer",x:"Move X",y:"Move Y",zoom:"Zoom",opac:"Opacity",show:"Visible",del:"Delete",
 name:"Player name",pid:"Player ID",stars:"Stars",lvl0:"Initial level",lvl1:"Max level",club:"Club",nat:"Nationality",foot:"Preferred foot",right:"Right",left:"Left",
-wacc:"Weak foot accuracy",wuse:"Weak foot usage",apt:"Position aptitudes (13 values, comma separated)",custom:"Custom ID",addc:"Add to list",idnote:"The built-in list only has IDs verified from the sample files. Add more name+ID pairs with 'Add to list'.",
-b1:"Booster slot 1",b2:"Booster slot 2",none:"None",skills:"Player skills (IDs, comma separated)",
-grp_a:"Attacking",grp_d:"Defending & Physical",grp_g:"Goalkeeping",st_note:"Stat labels follow the standard eFootball order; adjust if yours differ.",
+wacc:"Weak foot accuracy",wuse:"Weak foot usage",apt:"Position aptitudes (13 values, comma separated)",custom:"Add manually",addc:"Add",
+idnote:"The built-in list only has IDs verified from the sample files. Add more name+ID pairs under 'Add manually' (saved on this device).",
+height:"Height (cm)",weight:"Weight (kg)",age:"Age",cond:"Condition",psA:"Attacking playing style",psD:"Defensive playing style",extranote:"Height, weight, age, condition and playing style are saved as extra fields; eFootball may not read them.",
+b1:"Booster slot 1",b2:"Booster slot 2",none:"None",boostlv:"Booster level",cat:"Category",fx:"Stat IDs boosted (comma separated)",
+c_regular:"Regular",c_edge:"Edge",c_special:"Special",c_squad:"Squad Link",c_live:"Live Link",
+skills:"Player skills",com:"AI (COM) skills",skname:"Skill name",sktype:"Type",sk_skill:"Skill",sk_com:"COM",
+grp_a:"Attacking",grp_d:"Defending & Physical",grp_g:"Goalkeeping",st_note:"Only stats relevant to the position are shown. Labels follow the standard eFootball order (unverified). OVR is an estimate.",showall:"Show all stats",autoovr:"Auto OVR from stats",
 exp_zip:"Export ZIP",exp_ef:"Export .efcard",exp_js:"Export .json",exp_png:"Save card image (PNG)",reset:"Reset",confirm_reset:"Reset all card data?",
-saved:"Saved to Download/EFCard Studio",loaded:"File loaded: ",fail:"Failed: ",nofile:"No valid project found in the file",nomatch:"No results",found:"Opened: ",
-search_p:"Search fields, clubs, countries, boosters…",t_big:"Big Time",t_epic:"Epic",t_show:"Show Time",t_legend:"Legend",t_feat:"Featured",t_trend:"Trending",t_hl:"Highlight",t_std:"Standard",t_custom:"Custom (file texture)"}};
-let LANG=localStorage.getItem("efc_lang")||"id";
-const T=k=>(I18N[LANG][k]!=null?I18N[LANG][k]:k);
-/* ---------- Data referensi ---------- */
+saved:"File saved/shared",loaded:"File loaded: ",fail:"Failed: ",nofile:"No valid project found in the file",nomatch:"No results",found:"Opened: ",
+search_p:"Search fields, clubs, countries, boosters…",typ:"Type a name or ID to search…",nores:"No results",
+t_big:"Big Time",t_epic:"Epic",t_show:"Show Time",t_legend:"Legend",t_feat:"Featured",t_trend:"Trending",t_hl:"Highlight",t_std:"Standard",t_custom:"Custom (file texture)"}};
+let LANG=localStorage.getItem("efc_lang")||"id";const T=k=>(I18N[LANG][k]!=null?I18N[LANG][k]:k);
+/* ---------- referensi ---------- */
 const POS=["GK","CB","LB","RB","DMF","CMF","LMF","RMF","AMF","LWF","RWF","SS","CF"];
 const POSCOL=p=>["CF","SS","LWF","RWF"].includes(p)?"#e5484d":["AMF","CMF","DMF","LMF","RMF"].includes(p)?"#2fb457":p=="GK"?"#e8b923":"#2d7be5";
-const CT={ // tema: [warna1,warna2,warna3,emblem,aksen,seri]
-BT:["#3a2410","#8a5a1c","#140c05","BIG TIME","#ffc94d","BT"],EP:["#5a3d00","#d9a21b","#2a1a00","EPIC","#ffd966","EP"],
-ST:["#06265e","#14a7e8","#031433","SHOW TIME","#5ff0ff","ST"],LG:["#4a4a52","#cfc7a8","#1b1b20","LEGEND","#fff1b8","LG"],
-FT:["#063d2e","#14c28a","#2a0a2e","FEATURED","#ff5fd2","FT"],TR:["#1f4a0c","#8fd62a","#06302c","TRENDING","#b8ff4d","TR"],
-HL:["#2a1052","#7b3fe0","#120626","HIGHLIGHT","#ffd35a","HL"],STD:["#0a1f4d","#2457c5","#050f26","STANDARD","#ffe14d","STD"],CUSTOM:["#111","#333","#000","","#fff","CUSTOM"]};
+const CT={BT:["#3a2410","#8a5a1c","#140c05","BIG TIME","#ffc94d","BT"],EP:["#5a3d00","#d9a21b","#2a1a00","EPIC","#ffd966","EP"],ST:["#06265e","#14a7e8","#031433","SHOW TIME","#5ff0ff","ST"],LG:["#4a4a52","#cfc7a8","#1b1b20","LEGEND","#fff1b8","LG"],FT:["#063d2e","#14c28a","#2a0a2e","FEATURED","#ff5fd2","FT"],TR:["#1f4a0c","#8fd62a","#06302c","TRENDING","#b8ff4d","TR"],HL:["#2a1052","#7b3fe0","#120626","HIGHLIGHT","#ffd35a","HL"],STD:["#0a1f4d","#2457c5","#050f26","STANDARD","#ffe14d","STD"],CUSTOM:["#111","#333","#000","","#fff","CUSTOM"]};
 const CTK={BT:"t_big",EP:"t_epic",ST:"t_show",LG:"t_legend",FT:"t_feat",TR:"t_trend",HL:"t_hl",STD:"t_std",CUSTOM:"t_custom"};
-const BOOSTERS={0:"—",1:"Shooting",2:"Passing",3:"Dribbling",4:"Dexterity",5:"Lower Body Strength",6:"Aerial Strength",7:"Defending",8:"Goalkeeping",12:"Hard Worker",15:"Shutdown",18:"Duelling",22:"Free-kick Taking",25:"Crossing",29:"Off the Ball",33:"Rebuilding",36:"Fantasista",38:"Technique",41:"Saving",49:"Ball-carrying",88:"Agility",144:"Striker's Instinct"}; // ID tidak terverifikasi selain 38,49,88,144 (dari file contoh)
-const VERIFIED_B=[38,49,88,144];
-let COUNTRIES={146:"Brazil"},CLUBS={109:"Madrid Chamartin B (Real Madrid)",21329:"Persib Bandung"};
-try{Object.assign(COUNTRIES,JSON.parse(localStorage.getItem("efc_nat")||"{}"));Object.assign(CLUBS,JSON.parse(localStorage.getItem("efc_club")||"{}"));Object.assign(BOOSTERS,JSON.parse(localStorage.getItem("efc_boost")||"{}"))}catch(e){}
+const CONDC=["#e5484d","#f0702a","#e8c52a","#9be15d","#2fb457"],CONDL=["E","D","C","B","A"];
+const BCOL={regular:"#0b3a52",edge:"#4a2a8a",special:"#8a6a10",squad:"#14724a",live:"#8a1f2a"};
+const PSA=["Goal Poacher","Dummy Runner","Fox in the Box","Prolific Winger","Classic No. 10","Hole Player","Roaming Flank","Anchor Man","Box-to-Box","Creative Playmaker","Orchestrator","Cross Specialist","Target Man","Extra Frontman","Offensive Full-back","Full-back Finisher"];
+const PSD=["Destroyer","Anchor Man","Enforcer","Defensive Full-back","Build Up","Extra Frontman","Offensive Full-back","Full-back Finisher","Box-to-Box","Cross Specialist"];
+const NATS="AF:Afghanistan|AL:Albania|DZ:Algeria|AD:Andorra|AO:Angola|AG:Antigua and Barbuda|AR:Argentina|AM:Armenia|AU:Australia|AT:Austria|AZ:Azerbaijan|BS:Bahamas|BH:Bahrain|BD:Bangladesh|BB:Barbados|BY:Belarus|BE:Belgium|BZ:Belize|BJ:Benin|BO:Bolivia|BA:Bosnia and Herzegovina|BW:Botswana|BR:Brazil|BN:Brunei|BG:Bulgaria|BF:Burkina Faso|BI:Burundi|KH:Cambodia|CM:Cameroon|CA:Canada|CV:Cape Verde|CF:Central African Republic|TD:Chad|CL:Chile|CN:China|CO:Colombia|KM:Comoros|CG:Congo|CD:DR Congo|CR:Costa Rica|CI:Ivory Coast|HR:Croatia|CU:Cuba|CW:Curaçao|CY:Cyprus|CZ:Czech Republic|DK:Denmark|DJ:Djibouti|DO:Dominican Republic|EC:Ecuador|EG:Egypt|SV:El Salvador|ENG:England|GQ:Equatorial Guinea|ER:Eritrea|EE:Estonia|SZ:Eswatini|ET:Ethiopia|FO:Faroe Islands|FJ:Fiji|FI:Finland|FR:France|GA:Gabon|GM:Gambia|GE:Georgia|DE:Germany|GH:Ghana|GI:Gibraltar|GR:Greece|GD:Grenada|GT:Guatemala|GN:Guinea|GW:Guinea-Bissau|GY:Guyana|HT:Haiti|HN:Honduras|HK:Hong Kong|HU:Hungary|IS:Iceland|IN:India|ID:Indonesia|IR:Iran|IQ:Iraq|IE:Ireland|IL:Israel|IT:Italy|JM:Jamaica|JP:Japan|JO:Jordan|KZ:Kazakhstan|KE:Kenya|XK:Kosovo|KW:Kuwait|KG:Kyrgyzstan|LA:Laos|LV:Latvia|LB:Lebanon|LS:Lesotho|LR:Liberia|LY:Libya|LI:Liechtenstein|LT:Lithuania|LU:Luxembourg|MO:Macau|MG:Madagascar|MW:Malawi|MY:Malaysia|MV:Maldives|ML:Mali|MT:Malta|MR:Mauritania|MU:Mauritius|MX:Mexico|MD:Moldova|MN:Mongolia|ME:Montenegro|MA:Morocco|MZ:Mozambique|MM:Myanmar|NA:Namibia|NP:Nepal|NL:Netherlands|NZ:New Zealand|NI:Nicaragua|NE:Niger|NG:Nigeria|KP:North Korea|MK:North Macedonia|NIR:Northern Ireland|NO:Norway|OM:Oman|PK:Pakistan|PS:Palestine|PA:Panama|PG:Papua New Guinea|PY:Paraguay|PE:Peru|PH:Philippines|PL:Poland|PT:Portugal|PR:Puerto Rico|QA:Qatar|RO:Romania|RU:Russia|RW:Rwanda|KN:Saint Kitts and Nevis|LC:Saint Lucia|WS:Samoa|SM:San Marino|ST:São Tomé and Príncipe|SA:Saudi Arabia|SCT:Scotland|SN:Senegal|RS:Serbia|SC:Seychelles|SL:Sierra Leone|SG:Singapore|SK:Slovakia|SI:Slovenia|SB:Solomon Islands|SO:Somalia|ZA:South Africa|KR:South Korea|SS:South Sudan|ES:Spain|LK:Sri Lanka|SD:Sudan|SR:Suriname|SE:Sweden|CH:Switzerland|SY:Syria|TW:Chinese Taipei|TJ:Tajikistan|TZ:Tanzania|TH:Thailand|TL:Timor-Leste|TG:Togo|TT:Trinidad and Tobago|TN:Tunisia|TR:Türkiye|TM:Turkmenistan|UG:Uganda|UA:Ukraine|AE:United Arab Emirates|US:United States|UY:Uruguay|UZ:Uzbekistan|VU:Vanuatu|VE:Venezuela|VN:Vietnam|WLS:Wales|YE:Yemen|ZM:Zambia|ZW:Zimbabwe".split("|").map(s=>{const i=s.indexOf(":");return [s.slice(0,i),s.slice(i+1)]});
+function flag(iso){if(!iso)return"🏳️";const sub={ENG:"gbeng",SCT:"gbsct",WLS:"gbwls",NIR:""}[iso];if(sub!=null){if(!sub)return"🇬🇧";return String.fromCodePoint(0x1F3F4)+[...sub].map(c=>String.fromCodePoint(0xE0000+c.charCodeAt(0))).join("")+String.fromCodePoint(0xE007F)}return [...iso].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join("")}
+const ld=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||"{}"))}catch(e){return d}};
+const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+let NATID=ld("efc_natid",{BR:146}),CLUBS=ld("efc_club",{109:"Madrid Chamartin B (Real Madrid)",21329:"Persib Bandung"}),BOOST=ld("efc_boost2",{}),SK=ld("efc_sk",{});
+const natIso=id=>{const e=Object.entries(NATID).find(([k,v])=>+v==+id);return e?e[0]:""};
+const natName=iso=>(NATS.find(n=>n[0]==iso)||[0,""])[1];
 const STATS=[[14,"Offensive Awareness","a"],[15,"Ball Control","a"],[16,"Dribbling","a"],[17,"Tight Possession","a"],[18,"Low Pass","a"],[19,"Lofted Pass","a"],[20,"Finishing","a"],[21,"Heading","a"],[22,"Set Piece Taking","a"],[23,"Curl","a"],[24,"Speed","a"],[25,"Acceleration","a"],[26,"Kicking Power","a"],[27,"Jumping","d"],[28,"Physical Contact","d"],[29,"Balance","d"],[30,"Stamina","d"],[31,"Defensive Awareness","d"],[32,"Ball Winning","d"],[34,"GK Awareness","g"],[35,"GK Catching","g"],[36,"GK Clearing","g"],[37,"GK Reflexes","g"],[38,"GK Coverage","g"],[39,"Stat 39","g"],[40,"Stat 40","g"]];
 const SUM=[["SPD",24],["FIN",20],["PAS",18],["DRI",16],["DEF",31],["PHY",28]],SUMGK=[["AWR",34],["CAT",35],["CLR",36],["REF",37],["COV",38],["",0]];
-/* ---------- Estado ---------- */
-const blank=()=>({name:"PLAYER",pid:"",stars:5,l0:1,l1:40,pos:12,ovr:99,nat:146,club:109,foot:0,wacc:1,wuse:1,skills:[],boosters:[0,0],apt:[1,2,2,2,2,0,0,0,1,0,0,0,0],ab:{},layers:[],assets:{},bgs:[],ctype:"BT",texKey:"",texSer:"",sel:0,meta:{}});
-let S=blank();STATS.forEach(s=>S.ab[s[0]]=70);
-let hist=[],fut=[],imgs={};
+const OVRK={GK:[34,35,36,37,38],CB:[31,32,27,28,21,24],LB:[31,32,24,25,18,30],RB:[31,32,24,25,18,30],DMF:[31,32,18,30,28,17],CMF:[18,19,15,16,17,30],LMF:[16,24,25,18,15,17],RMF:[16,24,25,18,15,17],AMF:[14,15,16,17,18,20],LWF:[16,24,25,20,14,15],RWF:[16,24,25,20,14,15],SS:[14,15,16,20,17,25],CF:[20,14,24,25,17,28]};
+/* ---------- estado ---------- */
+const blank=()=>{const s={name:"PLAYER",pid:"",stars:5,l0:1,l1:40,pos:12,ovr:99,autoOvr:true,nat:146,club:109,foot:0,wacc:1,wuse:1,skills:[],com:[],boosters:[0,0],blv:1,apt:[1,2,2,2,2,0,0,0,1,0,0,0,0],ab:{},layers:[],small:[],assets:{},bgs:[],ctype:"BT",texKey:"",texSer:"",sel:0,mode:"detail",hud:true,all:false,h:180,w:75,age:25,cond:4,psA:"",psD:"",meta:{}};STATS.forEach(x=>s.ab[x[0]]=70);return s};
+let S=blank(),hist=[],fut=[],imgs={};
 const snap=()=>JSON.stringify(S);
 function push(){const s=snap();if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>60)hist.shift();fut=[]}try{localStorage.setItem("efc_auto",s)}catch(e){}}
 function restore(s){S=JSON.parse(s);loadImgs();sync();draw()}
@@ -101,167 +130,177 @@ $("undo").onclick=()=>{if(hist.length>1){fut.push(hist.pop());restore(hist[hist.
 $("redo").onclick=()=>{if(fut.length){const s=fut.pop();hist.push(s);restore(s)}};
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
 function loadImgs(){Object.keys(S.assets).forEach(k=>{if(!imgs[k]){const i=new Image();i.onload=draw;i.src=S.assets[k];imgs[k]=i}})}
-/* ---------- Renderer do cartão (512x720) ---------- */
+const LY=()=>S.mode=="small"?S.small:S.layers;
+const eff=k=>{let v=S.ab[k]||0;S.boosters.forEach(id=>{const b=BOOST[id];if(b&&(b.fx||[]).includes(+k))v+=S.blv});return Math.min(99,v)};
+function calcOvr(){const ks=OVRK[POS[S.pos]]||OVRK.CF;const v=ks.map(k=>eff(k));return Math.max(40,Math.min(130,Math.round(v.reduce((a,b)=>a+b,0)/v.length+ (S.stars>=5?3:0))))}
+function syncOvr(){if(S.autoOvr){S.ovr=calcOvr();$("ovr").value=S.ovr}}
+/* ---------- renderer ---------- */
 const cv=$("cv"),cx=cv.getContext("2d");
 function hex(c,r,y,fill,stroke){cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;cx[i?"lineTo":"moveTo"](c+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath();cx.fillStyle=fill;cx.fill();cx.strokeStyle=stroke;cx.lineWidth=3;cx.stroke()}
 function draw(){
- const th=CT[S.ctype]||CT.BT,W=512,H=720;cx.clearRect(0,0,W,H);
+ const small=S.mode=="small",W=512,H=small?512:720;if(cv.height!=H){cv.height=H;cv.style.aspectRatio="512/"+H}
+ const th=CT[S.ctype]||CT.BT;cx.clearRect(0,0,W,H);cx.shadowBlur=0;
  const tex=S.texKey&&(S.ctype=="CUSTOM"||S.ctype==S.texSer)&&imgs[S.texKey];
- if(tex&&tex.complete&&tex.naturalWidth)cx.drawImage(tex,0,0,W,H);else{
+ if(tex&&tex.complete&&tex.naturalWidth){const sc=Math.max(W/tex.naturalWidth,H/tex.naturalHeight),tw=tex.naturalWidth*sc,tH=tex.naturalHeight*sc;cx.drawImage(tex,(W-tw)/2,(H-tH)/2,tw,tH)}else{
   const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(.5,th[1]);g.addColorStop(1,th[2]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
   const r=cx.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,380);r.addColorStop(0,th[4]+"66");r.addColorStop(1,"#0000");cx.fillStyle=r;cx.fillRect(0,0,W,H);
   cx.strokeStyle=th[4]+"aa";cx.lineWidth=5;cx.strokeRect(12,12,W-24,H-24);cx.lineWidth=1.5;cx.strokeRect(22,22,W-44,H-44)}
- S.layers.forEach(l=>{if(!l.visible)return;const im=imgs[l.asset];if(!im||!im.naturalWidth)return;
+ LY().forEach(l=>{if(l.visible===false)return;const im=imgs[l.asset];if(!im||!im.naturalWidth)return;
   const w=l.width,h=w*(l.ratio||im.naturalHeight/im.naturalWidth);cx.save();cx.globalAlpha=l.opacity==null?1:l.opacity;cx.translate(l.x+w/2,l.y+h/2);if(l.flipX)cx.scale(-1,1);cx.drawImage(im,-w/2,-h/2,w,h);cx.restore()});
- const gb=cx.createLinearGradient(0,H-260,0,H);gb.addColorStop(0,"#0000");gb.addColorStop(1,"#000d");cx.fillStyle=gb;cx.fillRect(0,H-260,W,260);
- cx.shadowColor="#000";cx.shadowBlur=10;cx.textAlign="left";
- cx.fillStyle="#fff";cx.font="900 72px Impact,system-ui,sans-serif";cx.fillText(S.ovr,36,100);
- cx.shadowBlur=0;const pc=POSCOL(POS[S.pos]);cx.fillStyle=pc;cx.beginPath();cx.roundRect(38,114,78,34,6);cx.fill();cx.fillStyle="#fff";cx.font="800 22px system-ui";cx.textAlign="center";cx.fillText(POS[S.pos]||"",77,139);
- let bx=W/2-44;[0,1].forEach(i=>{const id=S.boosters[i];hex(bx+i*88,24,H-140,id?"#0b3a52":"#1b2530",id?"#2fe0ff":"#556");cx.fillStyle="#fff";cx.font="800 15px system-ui";cx.textAlign="center";cx.fillText(id?"+"+(i?1:2):"",bx+i*88,H-135)});
- // clube/bandeira (badge com código)
- cx.fillStyle="#fff";cx.fillRect(38,160,70,44);cx.fillStyle="#111";cx.font="700 12px system-ui";cx.textAlign="center";cx.fillText("N "+S.nat,73,187);
- cx.fillStyle="#ffffffee";cx.beginPath();cx.arc(73,236,26,0,7);cx.fill();cx.fillStyle="#111";cx.font="700 11px system-ui";cx.fillText(String(S.club).slice(0,6),73,240);
- // emblema da série
+ if(!S.hud)return;
+ const gb=cx.createLinearGradient(0,H-(small?150:260),0,H);gb.addColorStop(0,"#0000");gb.addColorStop(1,"#000d");cx.fillStyle=gb;cx.fillRect(0,H-(small?150:260),W,small?150:260);
+ cx.shadowColor="#000";cx.shadowBlur=10;cx.textAlign="left";cx.fillStyle="#fff";cx.font="900 72px Impact,system-ui,sans-serif";cx.fillText(S.ovr,36,100);cx.shadowBlur=0;
+ cx.fillStyle=POSCOL(POS[S.pos]);cx.beginPath();cx.roundRect(38,114,78,34,6);cx.fill();cx.fillStyle="#fff";cx.font="800 22px system-ui";cx.textAlign="center";cx.fillText(POS[S.pos]||"",77,139);
+ const iso=natIso(S.nat);cx.font="34px system-ui,'Apple Color Emoji','Noto Color Emoji'";cx.fillText(flag(iso),77,190);if(!iso){cx.font="700 11px system-ui";cx.fillStyle="#fff";cx.fillText("N "+S.nat,77,190)}
+ const cn=(CLUBS[S.club]||"").split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase()||String(S.club).slice(0,4);cx.fillStyle="#ffffffee";cx.beginPath();cx.arc(77,236,26,0,7);cx.fill();cx.fillStyle="#111";cx.font="800 13px system-ui";cx.fillText(cn,77,241);
  cx.fillStyle=th[4];cx.font="900 22px system-ui";cx.textAlign="right";cx.fillText(th[5]==="CUSTOM"?"":th[5],W-34,70);
- // nome + estrelas
- cx.textAlign="center";cx.fillStyle="#fff";cx.shadowBlur=8;let fs=42;cx.font="900 "+fs+"px Impact,system-ui";const nm=(S.name||"").toUpperCase();while(cx.measureText(nm).width>W-60&&fs>16){fs-=2;cx.font="900 "+fs+"px Impact,system-ui"}cx.fillText(nm,W/2,H-192);
- cx.fillStyle="#ffd24a";cx.font="26px system-ui";cx.fillText("★".repeat(S.stars),W/2,H-94);
- cx.fillStyle=th[4];cx.font="800 16px system-ui";cx.fillText(th[3],W/2,H-72);
- // 6 estatísticas
+ const by=small?H-100:H-140;let bx=W/2-44;
+ [0,1].forEach(i=>{const id=S.boosters[i],b=BOOST[id];hex(bx+i*88,24,by,id?(BCOL[(b||{}).c]||BCOL.regular):"#1b2530",id?"#2fe0ff":"#556");cx.fillStyle="#fff";cx.font="800 14px system-ui";cx.textAlign="center";if(id){cx.fillText(((b&&b.n)||"B").slice(0,1).toUpperCase(),bx+i*88,by-1);cx.font="800 11px system-ui";cx.fillText("+"+S.blv,bx+i*88,by+13)}});
+ cx.textAlign="center";cx.fillStyle="#fff";cx.shadowBlur=8;let fs=small?34:42;const ny=small?H-150:H-192;cx.font="900 "+fs+"px Impact,system-ui";const nm=(S.name||"").toUpperCase();while(cx.measureText(nm).width>W-60&&fs>16){fs-=2;cx.font="900 "+fs+"px Impact,system-ui"}cx.fillText(nm,W/2,ny);
+ cx.fillStyle="#ffd24a";cx.font="26px system-ui";cx.fillText("★".repeat(S.stars),W/2,by+50);cx.fillStyle=th[4];cx.font="800 14px system-ui";cx.fillText(th[3],W/2,by+68);
  const gk=POS[S.pos]=="GK",L=gk?SUMGK:SUM;cx.shadowBlur=0;
- L.forEach((s,i)=>{if(!s[0])return;const x=60+i*78;cx.fillStyle="#fff";cx.font="700 14px system-ui";cx.fillText(S.ab[s[1]]!=null?S.ab[s[1]]:"-",x,H-40);cx.fillStyle="#9fb4c4";cx.font="11px system-ui";cx.fillText(s[0],x,H-24)});
- cx.shadowBlur=0}
-/* gestos: arrastar / pinça no preview */
+ if(!small)L.forEach((s,i)=>{if(!s[0])return;const x=60+i*78;cx.fillStyle="#fff";cx.font="700 14px system-ui";cx.fillText(S.ab[s[1]]!=null?eff(s[1]):"-",x,H-40);cx.fillStyle="#9fb4c4";cx.font="11px system-ui";cx.fillText(s[0],x,H-24)})}
+/* gestos */
 let ptr={};cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr[e.pointerId]=[e.clientX,e.clientY]});
-cv.addEventListener("pointermove",e=>{const l=S.layers[S.sel];if(!l||!ptr[e.pointerId])return;const ids=Object.keys(ptr),k=512/cv.getBoundingClientRect().width;
+cv.addEventListener("pointermove",e=>{const l=LY()[S.sel];if(!l||!ptr[e.pointerId])return;const k=512/cv.getBoundingClientRect().width,ids=Object.keys(ptr);
  if(ids.length==1){l.x+=(e.clientX-ptr[e.pointerId][0])*k;l.y+=(e.clientY-ptr[e.pointerId][1])*k}
- else if(ids.length==2){const o=ids.find(i=>i!=e.pointerId),a=ptr[o],b=ptr[e.pointerId],d0=Math.hypot(a[0]-b[0],a[1]-b[1]),d1=Math.hypot(a[0]-e.clientX,a[1]-e.clientY),f=d1/(d0||1);const cxm=l.x+l.width/2,w=l.width*f;l.x=cxm-w/2;l.width=w}
+ else if(ids.length==2){const o=ids.find(i=>i!=e.pointerId),a=ptr[o],b=ptr[e.pointerId],f=Math.hypot(a[0]-e.clientX,a[1]-e.clientY)/(Math.hypot(a[0]-b[0],a[1]-b[1])||1);zoomBy(l,f)}
  ptr[e.pointerId]=[e.clientX,e.clientY];draw()});
 const up=e=>{if(ptr[e.pointerId]){delete ptr[e.pointerId];push()}};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+function zoomBy(l,f){const r=l.ratio||1,cxm=l.x+l.width/2,cym=l.y+l.width*r/2,w=Math.max(20,l.width*f);l.x=cxm-w/2;l.y=cym-w*r/2;l.width=w}
 /* ---------- UI ---------- */
 const TABS=["tab_card","tab_id","tab_boost","tab_stats","tab_file"];let tab=0;
-function opts(map,sel,withNone){let h=withNone?`<option value="0">${T("none")}</option>`:"";Object.keys(map).sort((a,b)=>a-b).forEach(k=>{if(+k==0&&withNone)return;h+=`<option value="${k}"${k==sel?" selected":""}>${k} — ${map[k]}</option>`});if(sel&&!map[sel])h+=`<option value="${sel}" selected>${sel}</option>`;return h}
-function numf(id,lab,v,min,max){return `<div><label>${T(lab)}</label><input data-k="${id}" type="number" min="${min}" max="${max}" value="${v}"></div>`}
-function addBox(kind){return `<div><label>${T("custom")} · ${T(kind)}</label><div style="display:flex;gap:4px"><input id="ci_${kind}" type="number" placeholder="ID" style="width:35%"><input id="cn_${kind}" placeholder="${T("name")}"><button data-add="${kind}">+</button></div></div>`}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const numf=(id,lab,v,min,max)=>`<div><label>${T(lab)}</label><input data-k="${id}" type="number" min="${min}" max="${max}" value="${v}"></div>`;
+function stp(lab,prop,steps,val){return `<div class="stp"><b>${T(lab)}</b>${steps.map(s=>`<button data-sp="${prop},${-s}">−${s}</button>`).reverse().join("")}<span>${val}</span>${steps.map(s=>`<button data-sp="${prop},${s}">+${s}</button>`).join("")}</div>`}
+function finder(kind){const sel=kind=="club"?(CLUBS[S.club]?`<i>⚽</i><small>${S.club}</small> ${esc(CLUBS[S.club])}`:`${S.club}`):(natIso(S.nat)?`<i>${flag(natIso(S.nat))}</i><small>${S.nat}</small> ${esc(natName(natIso(S.nat)))}`:`<i>🏳️</i><small>${S.nat}</small>`);
+ return `<div><label>${T(kind)}</label><div class="sel">${sel}</div><input data-fs="${kind}" placeholder="${T("typ")}"><div class="res" data-res="${kind}" hidden></div></div>`}
+function boosterPick(i){const b=BOOST[S.boosters[i]];const ids=Object.keys(BOOST).sort((a,c)=>+a-+c),cats=["regular","edge","special","squad","live"];
+ let o=`<option value="0">${T("none")}</option>`;cats.forEach(c=>{const l=ids.filter(id=>(BOOST[id].c||"regular")==c);if(l.length)o+=`<optgroup label="${T("c_"+c)}">`+l.map(id=>`<option value="${id}"${S.boosters[i]==id?" selected":""}>${id} — ${esc(BOOST[id].n)}</option>`).join("")+"</optgroup>"});
+ if(S.boosters[i]&&!BOOST[S.boosters[i]])o+=`<option value="${S.boosters[i]}" selected>ID ${S.boosters[i]}</option>`;
+ return `<div><label>${T("b"+(i+1))}</label><select data-bs="${i}">${o}</select></div>`}
+function skChips(list,type,key){const ids=[...new Set([...Object.keys(SK).filter(k=>(SK[k].t||"skill")==type).map(Number),...list])].sort((a,b)=>a-b);
+ return `<div class="chips">${ids.map(id=>`<button data-sk="${key},${id}" class="${list.includes(id)?"on":""}">${id}${SK[id]?" · "+esc(SK[id].n):""}</button>`).join("")||"—"}</div>`}
 function render(){
- $("tabs").innerHTML=TABS.map((k,i)=>`<button class="${i==tab?"on":""}" data-t="${i}">${T(k)}</button>`).join("");
- let h="";
+ $("tabs").innerHTML=TABS.map((k,i)=>`<button class="${i==tab?"on":""}" data-t="${i}">${T(k)}</button>`).join("");$("m_small").className=S.mode=="small"?"on":"";$("m_detail").className=S.mode=="detail"?"on":"";$("hud").textContent=T(S.hud?"hud_on":"hud_off");
+ let h="";const ly=LY(),l=ly[S.sel];
  if(tab==0){
   h=`<label>${T("ctype")}</label><div class="chips">${Object.keys(CT).map(k=>`<button data-ct="${k}" class="${S.ctype==k?"on":""}">${T(CTK[k])}</button>`).join("")}</div>
-  <h3>${T("photo")}</h3><input type="file" accept="image/*" id="ph">
-  <h3>${T("layers")}</h3><div class="chips">${S.layers.map((l,i)=>`<button data-l="${i}" class="${i==S.sel?"on":""}">${T("layer")} ${i+1}</button>`).join("")}</div>`;
-  const l=S.layers[S.sel];if(l)h+=`<div class="g">
-   <div><label>${T("x")}</label><input type="range" min="-600" max="700" data-ly="x" value="${l.x}"></div>
-   <div><label>${T("y")}</label><input type="range" min="-600" max="900" data-ly="y" value="${l.y}"></div>
-   <div><label>${T("zoom")}</label><input type="range" min="60" max="1400" data-ly="width" value="${l.width}"></div>
-   <div><label>${T("opac")}</label><input type="range" min="0" max="1" step=".05" data-ly="opacity" value="${l.opacity}"></div>
-   <div><label>${T("show")}</label><input type="checkbox" data-lc="visible" ${l.visible?"checked":""}></div>
-   <div><button data-lx="flip">${T("flip")}</button> <button data-lx="del">${T("del")}</button></div></div>`}
+  <h3>${T("photo")} (${S.mode=="small"?"Small 512²":"Detail 512×720"})</h3><input type="file" accept="image/*" id="ph">
+  <h3>${T("layers")}</h3><div class="chips">${ly.map((x,i)=>`<button data-l="${i}" class="${i==S.sel?"on":""}">${T("layer")} ${i+1}</button>`).join("")}</div>`;
+  if(l)h+=stp("x","x",[1,10],Math.round(l.x))+stp("y","y",[1,10],Math.round(l.y))+stp("zoom","width",[2,10],Math.round(l.width/512*100)+"%")+stp("opac","opacity",[5,20],Math.round((l.opacity==null?1:l.opacity)*100)+"%")+
+   `<div class="stp"><b>${T("show")}</b><input type="checkbox" data-lc="visible" ${l.visible!==false?"checked":""} style="width:auto"><button data-lx="flip">${T("flip")}</button><button data-lx="del">${T("del")}</button></div>`}
  if(tab==1){
-  h=`<div class="g"><div><label>${T("name")}</label><input data-k="name" value="${S.name.replace(/"/g,"&quot;")}"></div>
-  <div><label>${T("pid")}</label><input data-k="pid" value="${S.pid}"></div>
+  h=`<div class="g"><div><label>${T("name")}</label><input data-k="name" value="${esc(S.name)}"></div><div><label>${T("pid")}</label><input data-k="pid" value="${esc(S.pid)}"></div>
   ${numf("stars","stars",S.stars,1,5)}${numf("l0","lvl0",S.l0,1,99)}${numf("l1","lvl1",S.l1,1,99)}
-  <div><label>${T("club")}</label><input data-fs="club" placeholder="${T("search")}"><select data-sel="club" size="1">${opts(CLUBS,S.club)}</select></div>
-  <div><label>${T("nat")}</label><input data-fs="nat" placeholder="${T("search")}"><select data-sel="nat" size="1">${opts(COUNTRIES,S.nat)}</select></div>
   <div><label>${T("foot")}</label><select data-k="foot"><option value="0" ${S.foot==0?"selected":""}>${T("right")}</option><option value="1" ${S.foot==1?"selected":""}>${T("left")}</option></select></div>
-  ${numf("wacc","wacc",S.wacc,0,3)}${numf("wuse","wuse",S.wuse,0,3)}</div>
-  <div class="g">${addBox("club")}${addBox("nat")}</div><p style="color:var(--m);font-size:11px">${T("idnote")}</p>
-  <label>${T("apt")}</label><input data-k="apt" value="${S.apt.join(",")}" style="width:100%">`}
+  ${numf("wacc","wacc",S.wacc,0,3)}${numf("wuse","wuse",S.wuse,0,3)}${numf("h","height",S.h,140,220)}${numf("w","weight",S.w,40,130)}${numf("age","age",S.age,15,50)}</div>
+  <label>${T("cond")}</label><div class="cond">${CONDL.map((c,i)=>`<button data-cd="${i}" class="${S.cond==i?"on":""}" style="background:${CONDC[i]}">${c}</button>`).join("")}</div>
+  <div class="g"><div><label>${T("psA")}</label><select data-k="psA"><option value=""></option>${PSA.map(p=>`<option ${S.psA==p?"selected":""}>${p}</option>`).join("")}</select></div><div><label>${T("psD")}</label><select data-k="psD"><option value=""></option>${PSD.map(p=>`<option ${S.psD==p?"selected":""}>${p}</option>`).join("")}</select></div></div>
+  <div class="g" style="margin-top:8px">${finder("club")}${finder("nat")}</div>
+  <div class="g">${numf("nat","nat",S.nat,0,99999)}<div><label>${T("custom")} · ${T("club")}</label><div style="display:flex;gap:4px"><input id="ci_club" type="number" placeholder="ID" style="width:35%"><input id="cn_club" placeholder="${T("name")}"><button data-add="club">+</button></div></div></div>
+  <p style="color:var(--m);font-size:11px">${T("idnote")}<br>${T("extranote")}</p><label>${T("apt")}</label><input data-k="apt" value="${S.apt.join(",")}" style="width:100%">`}
  if(tab==2){
-  h=`<div class="g">${[0,1].map(i=>`<div><label>${T("b"+(i+1))}</label><input data-fs="b${i}" placeholder="${T("search")}"><select data-bs="${i}">${opts(BOOSTERS,S.boosters[i],true)}</select></div>`).join("")}</div>
-  <div class="g">${addBox("boost")}</div>
-  <label>${T("skills")}</label><input data-k="skills" value="${S.skills.join(",")}" style="width:100%">`}
+  h=`<div class="g">${boosterPick(0)}${boosterPick(1)}${numf("blv","boostlv",S.blv,1,3)}</div>
+  <h3>${T("custom")} · Booster</h3><div class="g"><div><label>ID</label><input id="bi" type="number"></div><div><label>${T("name")}</label><input id="bn"></div><div><label>${T("cat")}</label><select id="bc">${["regular","edge","special","squad","live"].map(c=>`<option value="${c}">${T("c_"+c)}</option>`).join("")}</select></div><div><label>${T("fx")}</label><input id="bf" placeholder="16,24"></div></div><button data-add="boost" style="margin-top:6px">${T("addc")}</button>
+  <h3>${T("skills")}</h3>${skChips(S.skills,"skill","skills")}<h3>${T("com")}</h3>${skChips(S.com,"com","com")}
+  <h3>${T("custom")} · Skill</h3><div class="g"><div><label>ID</label><input id="si" type="number"></div><div><label>${T("skname")}</label><input id="sn"></div><div><label>${T("sktype")}</label><select id="st"><option value="skill">${T("sk_skill")}</option><option value="com">${T("sk_com")}</option></select></div></div><button data-add="skill" style="margin-top:6px">${T("addc")}</button>`}
  if(tab==3){
-  h=`<p style="color:var(--m);font-size:11px">${T("st_note")}</p>`;
-  [["a","grp_a"],["d","grp_d"],["g","grp_g"]].forEach(([g,lab])=>{h+=`<h3>${T(lab)}</h3>`+STATS.filter(s=>s[2]==g).map(s=>{const v=S.ab[s[0]]||0,c=v>=90?"#19c3e6":v>=80?"#2fb457":v>=70?"#e8c52a":"#f0702a";return `<div class="st"><span class="n">${s[1]}</span><div class="bar"><i style="width:${Math.min(100,v)}%;background:${c}"></i></div><button data-sd="${s[0]},-1">−</button><input type="number" data-sa="${s[0]}" value="${v}" min="1" max="99"><button data-sd="${s[0]},1">+</button></div>`}).join("")})}
- if(tab==4){
-  h=`<div class="g"><button class="pri" data-ex="zip">${T("exp_zip")}</button><button data-ex="efcard">${T("exp_ef")}</button><button data-ex="json">${T("exp_js")}</button><button data-ex="png">${T("exp_png")}</button><button data-ex="reset">${T("reset")}</button></div>`}
- $("pane").innerHTML=h;
-}
-function sync(){$("ovr").value=S.ovr;$("pos").value=S.pos;$("ctype").value=S.ctype;render()}
+  const gk=POS[S.pos]=="GK";h=`<label><input type="checkbox" data-ao ${S.autoOvr?"checked":""} style="width:auto"> ${T("autoovr")}</label><label><input type="checkbox" data-all ${S.all?"checked":""} style="width:auto"> ${T("showall")}</label><p style="color:var(--m);font-size:11px">${T("st_note")}</p>`;
+  [["a","grp_a"],["d","grp_d"],["g","grp_g"]].forEach(([g,lab])=>{if(!S.all&&((gk&&g=="a")||(!gk&&g=="g")))return;
+   h+=`<h3>${T(lab)}</h3>`+STATS.filter(s=>s[2]==g).map(s=>{const b=S.ab[s[0]]||0,v=eff(s[0]),c=v>=90?"#19c3e6":v>=80?"#2fb457":v>=70?"#e8c52a":"#f0702a";return `<div class="st"><span class="n">${s[1]}</span><div class="bar"><i style="width:${Math.min(100,v)}%;background:${c}"></i></div><span class="bx">${v>b?"+"+(v-b):""}</span><button data-sd="${s[0]},-1">−</button><input type="number" data-sa="${s[0]}" value="${b}" min="1" max="99"><button data-sd="${s[0]},1">+</button></div>`}).join("")})}
+ if(tab==4)h=`<div class="g"><button class="pri" data-ex="zip">${T("exp_zip")}</button><button data-ex="efcard">${T("exp_ef")}</button><button data-ex="json">${T("exp_js")}</button><button data-ex="png">${T("exp_png")}</button><button data-ex="reset">${T("reset")}</button></div>`;
+ $("pane").innerHTML=h}
+function sync(){syncOvr();$("ovr").value=S.ovr;$("pos").value=S.pos;$("ctype").value=S.ctype;render()}
 function applyStaticLang(){document.documentElement.lang=LANG;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=T(e.dataset.p));
+ $("uith").innerHTML=["dark","light","amoled","ocean","forest","purple","sunset","gold"].map(k=>`<option value="${k}">${T("th_"+k)}</option>`).join("");$("uith").value=document.documentElement.dataset.th||"dark";
  $("ctype").innerHTML=Object.keys(CT).map(k=>`<option value="${k}">${T(CTK[k])}</option>`).join("");$("pos").innerHTML=POS.map((p,i)=>`<option value="${i}">${p}</option>`).join("");$("lang").value=LANG;sync()}
 $("lang").onchange=e=>{LANG=e.target.value;localStorage.setItem("efc_lang",LANG);try{Android.setLanguage(LANG)}catch(_){}applyStaticLang()};
-$("uith").onchange=e=>document.documentElement.dataset.th=e.target.value;
+$("uith").onchange=e=>{document.documentElement.dataset.th=e.target.value;localStorage.setItem("efc_th",e.target.value)};
 $("ctype").onchange=e=>{S.ctype=e.target.value;push();sync();draw()};
-$("ovr").oninput=e=>{S.ovr=+e.target.value||0;draw()};$("ovr").onchange=push;
-$("pos").onchange=e=>{S.pos=+e.target.value;push();draw()};
-$("fl").onclick=()=>{const l=S.layers[S.sel];if(l){l.flipX=!l.flipX;push();draw()}};
+$("ovr").oninput=e=>{S.autoOvr=false;S.ovr=+e.target.value||0;draw()};$("ovr").onchange=()=>{push();render()};
+$("pos").onchange=e=>{S.pos=+e.target.value;push();sync();draw()};
+$("fl").onclick=()=>{const l=LY()[S.sel];if(l){l.flipX=!l.flipX;push();draw()}};
+$("m_small").onclick=()=>{S.mode="small";S.sel=0;sync();draw()};$("m_detail").onclick=()=>{S.mode="detail";S.sel=0;sync();draw()};$("hud").onclick=()=>{S.hud=!S.hud;push();render();draw()};
 const pane=$("pane");
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(t!=null){tab=+t;render()}};
-pane.addEventListener("click",e=>{const d=e.target.dataset;
+pane.addEventListener("click",e=>{const d=(e.target.closest("[data-pick],button,[data-sp]")||e.target).dataset||{};
+ if(d.pick){const[k,v]=d.pick.split("|");if(k=="club")S.club=+v;else{const iso=v;if(NATID[iso]==null){const id=prompt(T("nat")+" ID ("+natName(iso)+")","");if(!id)return;NATID[iso]=+id;sv("efc_natid",NATID)}S.nat=+NATID[iso]}push();syncOvr();render();draw();return}
  if(d.ct){S.ctype=d.ct;push();sync();draw()}
  if(d.l!=null){S.sel=+d.l;render()}
- if(d.lx=="flip"){S.layers[S.sel].flipX=!S.layers[S.sel].flipX;push();draw()}
- if(d.lx=="del"){S.layers.splice(S.sel,1);S.sel=0;push();render();draw()}
- if(d.sd){const[k,s]=d.sd.split(",");S.ab[k]=Math.max(1,Math.min(99,(S.ab[k]||0)+ +s));push();render();draw()}
- if(d.add){const k=d.add,id=$("ci_"+k).value,n=$("cn_"+k).value.trim();if(id&&n){const m={club:CLUBS,nat:COUNTRIES,boost:BOOSTERS}[k],sk={club:"efc_club",nat:"efc_nat",boost:"efc_boost"}[k];m[id]=n;const o=m===CLUBS?CLUBS:m;try{localStorage.setItem(sk,JSON.stringify(m))}catch(_){}render()}}
+ if(d.lx=="flip"){LY()[S.sel].flipX=!LY()[S.sel].flipX;push();draw()}
+ if(d.lx=="del"){LY().splice(S.sel,1);S.sel=0;push();render();draw()}
+ if(d.cd!=null){S.cond=+d.cd;push();render()}
+ if(d.sp){const[p,s]=d.sp.split(","),l=LY()[S.sel],n=+s;if(!l)return;if(p=="width")zoomBy(l,1+n/100);else if(p=="opacity")l.opacity=Math.max(0,Math.min(1,(l.opacity==null?1:l.opacity)+n/100));else l[p]+=n;push();render();draw()}
+ if(d.sd){const[k,s]=d.sd.split(",");S.ab[k]=Math.max(1,Math.min(99,(S.ab[k]||0)+ +s));push();sync();draw()}
+ if(d.sk){const[key,id]=d.sk.split(","),a=S[key],n=+id,i=a.indexOf(n);i>=0?a.splice(i,1):a.push(n);push();render()}
+ if(d.add){const k=d.add;
+  if(k=="club"){const id=$("ci_club").value,n=$("cn_club").value.trim();if(id&&n){CLUBS[id]=n;sv("efc_club",CLUBS);render()}}
+  if(k=="boost"){const id=$("bi").value,n=$("bn").value.trim();if(id&&n){BOOST[id]={n,c:$("bc").value,fx:$("bf").value.split(",").map(Number).filter(x=>x)};sv("efc_boost2",BOOST);syncOvr();render()}}
+  if(k=="skill"){const id=$("si").value,n=$("sn").value.trim();if(id&&n){SK[id]={n,t:$("st").value};sv("efc_sk",SK);render()}}}
  if(d.ex)doExport(d.ex)});
 pane.addEventListener("input",e=>{const t=e.target,d=t.dataset;
- if(d.ly){S.layers[S.sel][d.ly]=+t.value;draw()}
- if(d.sa){S.ab[d.sa]=Math.max(0,Math.min(99,+t.value||0));draw()}
- if(d.fs){const q=t.value.toLowerCase(),sel=t.nextElementSibling;[...sel.options].forEach(o=>o.hidden=!!q&&!o.text.toLowerCase().includes(q))}});
+ if(d.sa){S.ab[d.sa]=Math.max(0,Math.min(99,+t.value||0));syncOvr();draw()}
+ if(d.fs){const q=t.value.trim().toLowerCase(),box=t.nextElementSibling;if(!q){box.hidden=true;return}let r=[];
+  if(d.fs=="club")r=Object.entries(CLUBS).filter(([k,v])=>v.toLowerCase().includes(q)||k.startsWith(q)).slice(0,40).map(([k,v])=>`<div data-pick="club|${k}"><i>⚽</i><small>${k}</small>${esc(v)}</div>`);
+  else r=NATS.filter(([c,n])=>n.toLowerCase().includes(q)||String(NATID[c]||"").startsWith(q)).slice(0,40).map(([c,n])=>`<div data-pick="nat|${c}"><i>${flag(c)}</i><small>${NATID[c]!=null?NATID[c]:"—"}</small>${esc(n)}</div>`);
+  box.innerHTML=r.join("")||`<div>${T("nores")}</div>`;box.hidden=false}});
 pane.addEventListener("change",e=>{const t=e.target,d=t.dataset;
- if(t.id=="ph"&&t.files[0]){readImg(t.files[0]).then(a=>{const id=a.id;S.assets[id]=a.uri;loadImgs();S.layers.push({asset:id,x:0,y:0,width:512,ratio:a.ratio,opacity:1,visible:true,flipX:false,name:t.files[0].name});S.sel=S.layers.length-1;push();render();draw()});return}
- if(d.lc){S.layers[S.sel][d.lc]=t.checked;push();draw()}
- if(d.ly)push();
- if(d.sa){push();render()}
- if(d.sel){S[d.sel]=+t.value;push();draw()}
- if(d.bs!=null){S.boosters[+d.bs]=+t.value;push();draw()}
- if(d.k){const k=d.k;if(k=="apt")S.apt=t.value.split(",").map(Number).filter(n=>!isNaN(n));else if(k=="skills")S.skills=t.value.split(",").map(s=>parseInt(s)).filter(n=>!isNaN(n));else S[k]=["name","pid"].includes(k)?t.value:+t.value;push();draw()}});
+ if(t.id=="ph"&&t.files[0]){readImg(t.files[0]).then(a=>{S.assets[a.id]=a.uri;loadImgs();LY().push({asset:a.id,x:0,y:0,width:512,ratio:a.ratio,opacity:1,visible:true,flipX:false,name:t.files[0].name});S.sel=LY().length-1;push();render();draw()});return}
+ if(d.lc){LY()[S.sel][d.lc]=t.checked;push();draw()}
+ if("ao" in d){S.autoOvr=t.checked;push();sync();draw()}
+ if("all" in d){S.all=t.checked;push();render()}
+ if(d.bs!=null){S.boosters[+d.bs]=+t.value;push();sync();draw()}
+ if(d.k){const k=d.k;if(k=="apt")S.apt=t.value.split(",").map(Number).filter(n=>!isNaN(n));else S[k]=["name","pid","psA","psD"].includes(k)?t.value:+t.value;push();sync();draw()}});
 function readImg(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>r({uri:fr.result,ratio:im.naturalHeight/im.naturalWidth,id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});im.src=fr.result};fr.readAsDataURL(f)})}
-/* ---------- Busca global ---------- */
+/* busca global */
 function gsearch(){const q=$("sq").value.trim().toLowerCase();document.querySelectorAll(".hit").forEach(e=>e.classList.remove("hit"));if(!q)return;
- const map=[[1,["nama","name","pemain","player","klub","club","negara","nation","country","kaki","foot","bintang","star","level","id"]],[2,["booster","skill"]],[3,["stat","speed","finishing","pass","dribbl","defen","jump","gk","fisik"]],[0,["kartu","card","foto","photo","layer","zoom","big","epic","legend","show","trend","highlight","standard","featured"]],[4,["ekspor","export","zip","png","json","reset","file"]]];
- let hit=map.find(m=>m[1].some(w=>w.includes(q)||q.includes(w)));
- const cl=Object.entries(CLUBS).find(([k,v])=>v.toLowerCase().includes(q)||k==q),nt=Object.entries(COUNTRIES).find(([k,v])=>v.toLowerCase().includes(q)||k==q),bo=Object.entries(BOOSTERS).find(([k,v])=>+k&&(v.toLowerCase().includes(q)||k==q));
+ const cl=Object.entries(CLUBS).find(([k,v])=>v.toLowerCase().includes(q)||k==q),nt=NATS.find(([c,n])=>n.toLowerCase().includes(q)||(NATID[c]!=null&&String(NATID[c])==q)),bo=Object.entries(BOOST).find(([k,v])=>v.n.toLowerCase().includes(q)||k==q);
  if(cl){S.club=+cl[0];tab=1;push();draw();sync();toast(T("found")+cl[1]);return}
- if(nt){S.nat=+nt[0];tab=1;push();draw();sync();toast(T("found")+nt[1]);return}
- if(bo){S.boosters[0]=+bo[0];tab=2;push();draw();sync();toast(T("found")+bo[1]);return}
- const st=STATS.find(s=>s[1].toLowerCase().includes(q));if(st){tab=3;render();const el=pane.querySelector(`[data-sa="${st[0]}"]`);if(el){el.scrollIntoView({block:"center"});el.classList.add("hit")}return}
- if(hit){tab=hit[0];render()}else toast(T("nomatch"))}
+ if(nt&&NATID[nt[0]]!=null){S.nat=+NATID[nt[0]];tab=1;push();draw();sync();toast(T("found")+nt[1]);return}
+ if(bo){S.boosters[0]=+bo[0];tab=2;push();draw();sync();toast(T("found")+bo[1].n);return}
+ const st=STATS.find(s=>s[1].toLowerCase().includes(q));if(st){tab=3;S.all=true;render();const el=pane.querySelector(`[data-sa="${st[0]}"]`);if(el){el.scrollIntoView({block:"center"});el.classList.add("hit")}return}
+ const map=[[1,["nama","name","pemain","player","klub","club","negara","nation","kaki","foot","bintang","star","level","umur","age","tinggi","height","berat","weight","kondisi","condition","gaya","style"]],[2,["booster","skill","com"]],[3,["stat","ovr"]],[0,["kartu","card","foto","photo","layer","zoom","big","epic","legend","show","trend","highlight","standard","featured"]],[4,["ekspor","export","zip","png","json","reset","file"]]];
+ const hit=map.find(m=>m[1].some(w=>w.includes(q)||q.includes(w)));if(hit){tab=hit[0];render()}else toast(T("nomatch"))}
 $("sgo").onclick=gsearch;$("sq").onkeydown=e=>{if(e.key=="Enter")gsearch()};$("scl").onclick=()=>{$("sq").value="";document.querySelectorAll(".hit").forEach(e=>e.classList.remove("hit"))};
-/* ---------- Import / Export ---------- */
-const sha=async u=>{const b=await (await fetch(u)).arrayBuffer(),h=await crypto.subtle.digest("SHA-256",b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+/* import / export */
+const normLy=a=>(a||[]).map(l=>({asset:l.asset,x:l.x||0,y:l.y||0,width:l.width||512,ratio:l.ratio,opacity:l.opacity==null?1:l.opacity,visible:l.visible!==false,flipX:!!l.flipX,name:l.name||""}));
 function fromEfcard(d){const m=d.metadata||{},p=m.profile||{},es=m.editorSettings||{},n=blank();
- Object.assign(n,{name:m.name||"PLAYER",pid:(m.model||{}).playerId||"",stars:es.stars||5,l0:m.initialLevel||1,l1:m.maxLevel||40,pos:es.position!=null?es.position:12,nat:p.nationality||0,club:p.club||0,foot:p.foot||0,wacc:p.weakAccuracy||0,wuse:p.weakUsage||0,skills:p.skills||[],boosters:[(m.boosters||[])[0]||0,(m.boosters||[])[1]||0],apt:es.aptitudes||n.apt});
+ Object.assign(n,{name:m.name||"PLAYER",pid:(m.model||{}).playerId||"",stars:es.stars||5,l0:m.initialLevel||1,l1:m.maxLevel||40,pos:es.position!=null?es.position:12,nat:p.nationality||0,club:p.club||0,foot:p.foot||0,wacc:p.weakAccuracy||0,wuse:p.weakUsage||0,skills:p.skills||[],com:p.comSkills||[],boosters:[(m.boosters||[])[0]||0,(m.boosters||[])[1]||0],apt:es.aptitudes||n.apt,h:p.height||n.h,w:p.weight||n.w,age:p.age||n.age,cond:p.condition!=null?p.condition:n.cond,psA:p.playStyleAttack||"",psD:p.playStyleDefense||""});
  n.ab={};Object.entries(m.abilities||{}).forEach(([k,v])=>n.ab[k]=v);STATS.forEach(s=>{if(n.ab[s[0]]==null)n.ab[s[0]]=70});
- n.layers=((d.layout||{}).detail||[]).map(l=>({asset:l.asset,x:l.x,y:l.y,width:l.width,ratio:l.ratio,opacity:l.opacity,visible:l.visible!==false,flipX:!!l.flipX,name:l.name||""}));
- n.small=(d.layout||{}).small||[];n.meta={appearance:(d.layout||{}).appearance,cardSuite:(d.layout||{}).cardSuite,uuid:m.uuid,version:(m.model||{}).version};
+ n.layers=normLy((d.layout||{}).detail);n.small=normLy((d.layout||{}).small);n.meta={appearance:(d.layout||{}).appearance,cardSuite:(d.layout||{}).cardSuite,uuid:m.uuid,version:(m.model||{}).version};
  Object.entries(d.assets||{}).forEach(([k,v])=>n.assets[k]=v.png||v);
- n.bgs=d.backgrounds||[];const bg=n.bgs[0];if(bg&&n.assets[bg.asset]){n.texKey=bg.asset;n.texSer=(bg.series||"").toUpperCase();n.ctype=CT[n.texSer]?n.texSer:"CUSTOM"}else n.ctype=((n.bgs[0]||{}).series||"BT").toUpperCase();if(!CT[n.ctype])n.ctype="BT";
- const ser=((n.meta.cardSuite||{}).series||"").toUpperCase();if(!bg&&CT[ser])n.ctype=ser;return n}
+ n.bgs=d.backgrounds||[];const bg=n.bgs[0];if(bg&&n.assets[bg.asset]){n.texKey=bg.asset;n.texSer=(bg.series||"").toUpperCase();n.ctype=CT[n.texSer]?n.texSer:"CUSTOM"}else{n.ctype=((n.meta.cardSuite||{}).series||"BT").toUpperCase();if(!CT[n.ctype])n.ctype="BT"}
+ return n}
 async function fromZip(buf){const z=await JSZip.loadAsync(buf);const names=Object.keys(z.files).filter(n=>!z.files[n].dir);
- const text=async n=>JSON.parse(await z.file(n).async("string"));
- let cand=names.filter(n=>/\.(efcard|json)$/i.test(n));
- for(const n of cand.sort((a,b)=>/player|project/i.test(b)-/player|project/i.test(a))){let d;try{d=await text(n)}catch(e){continue}
+ for(const n of names.filter(n=>/\.(efcard|json)$/i.test(n)).sort((a,b)=>/player|project/i.test(b)-/player|project/i.test(a))){let d;try{d=JSON.parse(await z.file(n).async("string"))}catch(e){continue}
   if(d.schema=="efootball-diy-card/v1")return fromEfcard(d);
   if(d.schema=="efootball-portrait-layout/v1"&&d.players){const w=Object.values(d.players)[0],df=w.diy||{};
-   const asset=async ref=>{const path=String(ref).replace(/^diyzip:/,"");const f=z.file(path);if(!f)return null;return "data:image/png;base64,"+await f.async("base64")};
-   const ef={schema:"efootball-diy-card/v1",metadata:{name:df.name,initialLevel:df.initialLevel,maxLevel:df.maxLevel,model:df.model,abilities:df.abilities,boosters:df.boosters,profile:df.profile,editorSettings:df.editorSettings,uuid:df.uuid},layout:{detail:[],small:w.small||[],appearance:w.appearance||(w.cardSuite||{}).appearance,cardSuite:w.cardSuite},assets:{}};
-   for(const l of w.detail||[]){const u=await asset(l.asset);if(!u)continue;const id=String(l.asset).split("/").pop().replace(/\.png$/,"");ef.assets[id]=u;ef.layout.detail.push(Object.assign({},l,{asset:id}))}
-   for(const l of w.small||[]){const u=await asset(l.asset);if(u){const id=String(l.asset).split("/").pop().replace(/\.png$/,"");ef.assets[id]=u;l.asset=id}}
-   const r=fromEfcard(ef);if(!r.layers.length&&Object.keys(ef.assets).length)r.layers=[];return r}}
+   const ef={schema:"efootball-diy-card/v1",metadata:{name:df.name,initialLevel:df.initialLevel,maxLevel:df.maxLevel,model:df.model,abilities:df.abilities,boosters:df.boosters,profile:df.profile,editorSettings:df.editorSettings,uuid:df.uuid},layout:{detail:[],small:[],appearance:w.appearance||(w.cardSuite||{}).appearance,cardSuite:w.cardSuite},assets:{}};
+   const take=async(src,dst)=>{for(const l of src||[]){const f=z.file(String(l.asset).replace(/^diyzip:/,""));if(!f)continue;const id=String(l.asset).split("/").pop().replace(/\.png$/,"");ef.assets[id]="data:image/png;base64,"+await f.async("base64");dst.push(Object.assign({},l,{asset:id}))}};
+   await take(w.detail,ef.layout.detail);await take(w.small,ef.layout.small);return fromEfcard(ef)}}
  throw new Error(T("nofile"))}
 async function openFile(f){try{let n;if(/\.zip$/i.test(f.name))n=await fromZip(await f.arrayBuffer());else n=fromEfcard(JSON.parse(await f.text()));
- S=n;S.sel=0;imgs={};loadImgs();hist=[];push();$("ovr").value=S.ovr;sync();draw();toast(T("loaded")+f.name)}catch(e){toast(T("fail")+e.message)}}
+ S=n;imgs={};loadImgs();hist=[];sync();push();draw();toast(T("loaded")+f.name)}catch(e){toast(T("fail")+e.message)}}
 $("bopen").onclick=()=>$("fin").click();$("fin").onchange=e=>{if(e.target.files[0])openFile(e.target.files[0]);e.target.value=""};
-function toEfcard(){const m=S.meta||{},ab={};Object.entries(S.ab).forEach(([k,v])=>ab[k]=v);
- const used=new Set(S.layers.map(l=>l.asset));if(S.texKey)used.add(S.texKey);const assets={};used.forEach(k=>{if(S.assets[k])assets[k]={sha256:k,png:S.assets[k]}});
- return {schema:"efootball-diy-card/v1",metadata:{uuid:m.uuid||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name:S.name,initialLevel:S.l0,maxLevel:S.l1,model:{playerId:S.pid,version:m.version||"11.1.1"},abilities:ab,boosters:S.boosters.filter(Boolean),profile:{nationality:S.nat,club:S.club,foot:S.foot,weakAccuracy:S.wacc,weakUsage:S.wuse,skills:S.skills},editorSettings:{stars:S.stars,position:S.pos,aptitudes:S.apt}},
-  layout:{detailCanvasHeight:720,small:S.small||[],detail:S.layers.map(l=>({asset:l.asset,x:l.x,y:l.y,width:l.width,ratio:l.ratio,opacity:l.opacity,visible:l.visible,flipX:l.flipX,name:l.name})),appearance:m.appearance||{small:{background:"",frame:""},detail:{background:S.texKey||"",frame:""}},cardSuite:m.cardSuite},backgrounds:S.bgs,assets}}
-function saveBlob(name,mime,blob){const a=document.createElement("a");
+function toEfcard(){const m=S.meta||{},used=new Set([...S.layers,...S.small].map(l=>l.asset));if(S.texKey)used.add(S.texKey);const assets={};used.forEach(k=>{if(S.assets[k])assets[k]={sha256:k,png:S.assets[k]}});const ly=a=>a.map(l=>({asset:l.asset,x:l.x,y:l.y,width:l.width,ratio:l.ratio,opacity:l.opacity,visible:l.visible,flipX:l.flipX,name:l.name}));
+ return {schema:"efootball-diy-card/v1",metadata:{uuid:m.uuid||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name:S.name,initialLevel:S.l0,maxLevel:S.l1,model:{playerId:S.pid,version:m.version||"11.1.1"},abilities:Object.assign({},S.ab),boosters:S.boosters.filter(Boolean),profile:{nationality:S.nat,club:S.club,foot:S.foot,weakAccuracy:S.wacc,weakUsage:S.wuse,skills:S.skills,comSkills:S.com,height:S.h,weight:S.w,age:S.age,condition:S.cond,playStyleAttack:S.psA,playStyleDefense:S.psD},editorSettings:{stars:S.stars,position:S.pos,aptitudes:S.apt}},
+  layout:{detailCanvasHeight:720,small:ly(S.small),detail:ly(S.layers),appearance:m.appearance||{small:{background:"",frame:""},detail:{background:S.texKey||"",frame:""}},cardSuite:m.cardSuite},backgrounds:S.bgs,assets}}
+async function saveBlob(name,mime,blob){
  if(window.Android&&Android.beginSaveFile){const fr=new FileReader();fr.onload=()=>{const b64=fr.result.split(",")[1];Android.beginSaveFile(name,mime);for(let i=0;i<b64.length;i+=262144)Android.appendSaveFileChunk(b64.slice(i,i+262144));Android.finishSaveFile()};fr.readAsDataURL(blob);return}
- a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(T("saved"))}
+ try{const f=new File([blob],name,{type:mime});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast(T("saved"));return}}catch(e){if(e.name=="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(T("saved"))}
 async function doExport(k){const base=(S.name||"card").replace(/[^\w\-]+/g,"_");
- try{if(k=="reset"){if(confirm(T("confirm_reset"))){S=blank();STATS.forEach(s=>S.ab[s[0]]=70);hist=[];imgs={};push();sync();draw()}return}
+ try{if(k=="reset"){if(confirm(T("confirm_reset"))){S=blank();hist=[];imgs={};push();sync();draw()}return}
  if(k=="png"){cv.toBlob(b=>saveBlob(base+".png","image/png",b));return}
- const ef=toEfcard(),js=JSON.stringify(ef);
+ const js=JSON.stringify(toEfcard());
  if(k=="json")return saveBlob(base+".json","application/json",new Blob([js]));
  if(k=="efcard")return saveBlob(base+".efcard","application/json",new Blob([js]));
- const z=new JSZip();z.file("player.efcard",js);z.file("manifest.json",JSON.stringify({format:"efcard-studio-package/v1",schema:ef.schema,playerName:S.name,createdAt:new Date().toISOString()},null,2));
+ const z=new JSZip();z.file("player.efcard",js);z.file("manifest.json",JSON.stringify({format:"efcard-studio-package/v1",schema:"efootball-diy-card/v1",playerName:S.name,createdAt:new Date().toISOString()},null,2));
  saveBlob(base+".zip","application/zip",await z.generateAsync({type:"blob",compression:"DEFLATE"}))}catch(e){toast(T("fail")+e.message)}}
-/* ---------- init ---------- */
+$("bexp").onclick=()=>{tab=4;render()};
+/* init */
+document.documentElement.dataset.th=localStorage.getItem("efc_th")||"dark";
 try{const a=localStorage.getItem("efc_auto");if(a){S=Object.assign(blank(),JSON.parse(a));loadImgs()}}catch(e){}
 push();applyStaticLang();draw();
 </script></body></html>
